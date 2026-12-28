@@ -1,0 +1,14 @@
+/* room for the line at the bottom of an iPhone */
+:root{--sb:env(safe-area-inset-bottom,0px)}
+html{-webkit-text-size-adjust:100%;background:#0B1712}body{-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent;overscroll-behavior:none}
+button,.home{-webkit-user-select:none;user-select:none}input,select{font-size:16px}
+#n{padding-bottom:var(--sb)}.ft{padding-bottom:calc(.75rem + var(--sb))}#hp{bottom:calc(4.5rem + var(--sb))}.haspb #hp{bottom:calc(9rem + var(--sb))}#p{bottom:calc(4.9rem + var(--sb))}#t{bottom:calc(5.5rem + var(--sb))}#v{padding-bottom:var(--sb)}
+html::-webkit-scrollbar{width:0;height:0}html{scrollbar-width:none}
+@media (hover:hover){button{cursor:pointer}}
+button:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid #F2CD70;outline-offset:2px}
+#boot{position:fixed;left:0;top:0;right:0;bottom:0;z-index:50;background:#0B1712 url(hall.jpg) 50% 0/cover no-repeat;color:#F4EFDF;text-align:center;font-family:sans-serif}#boot div{position:absolute;left:0;right:0;bottom:0;padding:5rem 1.5rem 5rem;background:linear-gradient(transparent,rgba(5,11,9,.95) 45%)}#boot b{font-size:1.6rem;display:block;margin-bottom:.5rem}
+#turn{display:none}@media (orientation:landscape) and (max-height:480px) and (pointer:coarse){#turn{display:flex;position:fixed;left:0;top:0;right:0;bottom:0;z-index:60;background:#0B1712;align-items:center;justify-content:center}#turn i{width:3.4rem;height:6rem;border:3px solid #F2CD70;border-radius:.7rem;transform-origin:50% 50%;animation:tn 2.4s ease-in-out infinite}@keyframes tn{0%,20%{transform:rotate(90deg)}60%,100%{transform:none}}}
+@media (prefers-reduced-motion:reduce){#turn i{animation:none}}
+/* large screens: the phone page in the middle of the room */
+body.wide{margin:0;overflow:hidden;background:#07100C}body.wide:before{content:'';position:fixed;left:-4%;top:-4%;width:108%;height:108%;background:url(haram.jpg) 50% 34%/cover;filter:blur(26px) brightness(.42) saturate(.8)}
+#hnf{position:fixed;left:50%;top:50%;border:0;transform-origin:0 0;border-radius:22px;box-shadow:0 24px 80px rgba(0,0,0,.65),0 0 0 1px rgba(242,205,112,.28);background:#0B1712}
