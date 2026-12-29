@@ -41,7 +41,7 @@ function rpDraw(){var g=RP.gl,P=RP.D,t=rpTex(RP.art);if(!t.ok)return false;g.use
 /* draws only while the water moves, then rests until the next touch */
 function rpFrame(ts){RP.raf=0;if(!RP.art||document.hidden||!rpCan()||!RP.gl)return;var dt=RP.last?Math.min(.05,(ts-RP.last)/1000):.016;RP.last=ts;
  try{if(!rpSize())return;RP.acc=Math.min(.04,RP.acc+dt);while(RP.acc>=.00833){rpStep();RP.acc-=.00833}RP.dim+=(RP.dimT-RP.dim)*Math.min(1,dt*14);if(Math.abs(RP.dimT-RP.dim)<.004)RP.dim=RP.dimT;rpDraw()}catch(e){RP.bad=true;document.body.classList.remove('wet');return}
- if(!window.RPT){RP.n++;RP.slow+=dt;if(RP.n==50){var av=RP.slow/50;RP.n=0;RP.slow=0;if(av>.03){if(RP.scale&&RP.scale<=.75){RP.bad=true;rpStop();document.body.classList.remove('wet');return}RP.scale=RP.scale?.75:1}}}
+ if(!window.RPT){RP.n++;RP.slow+=dt;if(RP.n==50){var av=RP.slow/50;RP.n=0;RP.slow=0;if(av>.03&&(!RP.scale||RP.scale>.75)){RP.scale=RP.scale?.75:1;RP.w=0}else if(av>.09){RP.bad=true;rpStop();document.body.classList.remove('wet');if(window.logBug)logBug('water: slow','');setTimeout(function(){RP.bad=false},40000);return}}}
  if(ts<RP.till||RP.q.length||RP.dim!=RP.dimT)RP.raf=requestAnimationFrame(rpFrame)}
 function rpWake(s){if(!RP.art||!rpCan()||document.hidden)return;if(!RP.gl&&!rpInit())return;RP.till=Math.max(RP.till,performance.now()+s*1000);if(!RP.raf){RP.last=0;RP.n=0;RP.slow=0;RP.raf=requestAnimationFrame(rpFrame)}}
 function rpStop(){if(RP.raf)cancelAnimationFrame(RP.raf);RP.raf=0}

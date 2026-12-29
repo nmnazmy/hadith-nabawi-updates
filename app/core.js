@@ -9,7 +9,13 @@ var R=Math.PI/180;function sin(d){return Math.sin(d*R)}function cos(d){return Ma
 function sun(jd){var D=jd-2451545,g=fix(357.529+.98560028*D,360),q=fix(280.459+.98564736*D,360),L=fix(q+1.915*sin(g)+.020*sin(2*g),360),e=23.439-.00000036*D,ra=fix(Math.atan2(cos(e)*sin(L),cos(L))/R/15,24),eq=q/15-ra;if(eq>12)eq-=24;if(eq<-12)eq+=24;return [Math.asin(sin(e)*sin(L))/R,eq]}
 function ang(jd,t,a,lat,before){var s=sun(jd+t/24),noon=12-s[1],c=(-sin(a)-sin(s[0])*sin(lat))/(cos(s[0])*cos(lat));if(c>1||c<-1)return NaN;var h=Math.acos(c)/R/15;return before?noon-h:noon+h}
 function num(v,d){v=v==null||v===''?NaN:+v;return isNaN(v)?d:v}
-function prayers(ed,lat,lon,tzH,s){var jd=ed+2440587.5-lon/360,fa=num(s.fajrAngle,18),ia=num(s.ishaAngle,18),im=T(num(s.ishaMin,0)),af=T(num(s.asr,1)),t=[5,6,12,15,18,18],k,i,r=[];
+/* Sri Lanka: the printed timetable of the All Ceylon Jamiyyathul Ulama, 13 zones. The zone is that of the nearest town. */
+var LK=null,MD=[0,31,60,91,121,152,182,213,244,274,305,335];
+function acju(j){LK=typeof j=='string'?JSON.parse(j):j}
+function zone(lat,lon){if(!LK||!(lat>5.8&&lat<9.95&&lon>79.4&&lon<82))return -1;var z=-1,b=1e9;LK.t.forEach(function(t){var d=(t[0]-lat)*(t[0]-lat)+(t[1]-lon)*(t[1]-lon);if(d<b){b=d;z=t[2]}});return z}
+function table(ed,z,tzH,s){var i=iso(ed),n=MD[+i.slice(5,7)-1]+ +i.slice(8,10)-1,r=[],k,q,c;for(k=0;k<6;k++){q=k==3&&T(num(s.asr,1))==2?6:k;c=LK.d[z][q].charCodeAt(n);r[k]=LK.b[q]+c-(c>92?36:35)+Math.round((tzH-5.5)*60)+T(num((s.adj||{})[PN[k]],0))}return r}
+function prayers(ed,lat,lon,tzH,s){if(s.method=='acju'){var z=zone(lat,lon);if(z>=0)return table(ed,z,tzH,s)}return calc(ed,lat,lon,tzH,s)}
+function calc(ed,lat,lon,tzH,s){var jd=ed+2440587.5-lon/360,fa=num(s.fajrAngle,18),ia=num(s.ishaAngle,18),im=T(num(s.ishaMin,0)),af=T(num(s.asr,1)),t=[5,6,12,15,18,18],k,i,r=[];
  for(k=0;k<3;k++){var u=[];u[0]=ang(jd,t[0],fa,lat,true);u[1]=ang(jd,t[1],.833,lat,true);u[2]=12-sun(jd+t[2]/24)[1];var dec=sun(jd+t[3]/24)[0],alt=-Math.atan(1/(af+Math.tan(Math.abs(lat-dec)*R)))/R;
   u[3]=ang(jd,t[3],alt,lat,false);u[4]=ang(jd,t[4],.833,lat,false);u[5]=ang(jd,t[5],ia,lat,false);if(isNaN(u[1]))u[1]=6;if(isNaN(u[4]))u[4]=18;if(isNaN(u[3]))u[3]=15;
   var night=24-(u[4]-u[1]),fl=u[1]-night*fa/60,il=u[4]+night*ia/60;if(isNaN(u[0])||u[0]<fl)u[0]=fl;if(isNaN(u[5])||u[5]>il)u[5]=il;t=u}
@@ -18,7 +24,7 @@ function dow(ed){return ((ed+4)%7+7)%7}
 function events(ed,off){var h=hijri(ed,off),m=h[1],d=h[2],w=dow(ed),r=[],no=false;if(m==10&&d==1){r.push('eidfitr');no=true}if(m==12&&d==10){r.push('eidadha');no=true}if(m==12&&d>10&&d<14){r.push('tashriq');no=true}if(m==9){r.push('ramadan');if(d>20)r.push('last10');no=true}
  if(m==1&&d==9)r.push('tasua');if(m==1&&d==10)r.push('ashura');if(m==12&&d==9)r.push('arafah');if(m==12&&d<10)r.push('ten');if(!no){if(d>=13&&d<=15)r.push('white');if(w==1)r.push('monday');if(w==4)r.push('thursday')}if(w==5)r.push('friday');if(d==1&&!no)r.push('newmonth');return r}
 function fast(k){return /^(monday|thursday|white|tasua|ashura|arafah)$/.test(k)}
-function defaults(){return {city:'Colombo',lat:6.9271,lon:79.8612,method:'karachi',fajrAngle:18,ishaAngle:18,ishaMin:0,asr:1,hijri:0,adj:{},times:{},off:{tahajjud:true},popup:true,mod:0,setup:false,lang:'en'}}
+function defaults(){return {city:'Colombo',lat:6.9271,lon:79.8612,method:'acju',lk:1,fajrAngle:18,ishaAngle:18,ishaMin:0,asr:1,hijri:0,adj:{},times:{},off:{tahajjud:true},popup:true,mod:0,setup:false,lang:'en'}}
 function rem(k,min,t,b,fixed,s,d){if(fixed&&s.times&&s.times[k]!=null)min=T(+s.times[k]);return {k:k,m:min,t:t,b:b,fixed:fixed,on:!(s.off&&s.off[k]===true),d:d||[]}}
 function tr(c,s){return c.ui&&c.ui[s]!=null?c.ui[s]:s}
 function trs(c,s){if(!c.ui)return s;var P=['If you are not fasting today: ','Tomorrow: '],i;for(i=0;i<2;i++)if(s.indexOf(P[i])==0)return tr(c,P[i])+tr(c,s.slice(P[i].length));if(s.indexOf('The month of ')==0)return tr(c,'The month of {m}').replace('{m}',s.slice(13));return tr(c,s)}
@@ -53,6 +59,6 @@ function localize(c,L,lang){c.ui=L.ui;c.lang=lang;c.duas.forEach(function(x){var
  c.cats.forEach(function(x){var v=L.cat[x[0]];x[1]=x[1]+' '+v[1];x[2]=v[0]});c.months.forEach(function(m,i){m[0]=L.mo[i];m[1]='';m[2]=L.acts[i]});c.names=L.names;c.sunnah.forEach(function(x,i){x[0]=L.sun[i][0];x[1]=L.sun[i][1]});Object.keys(L.ev).forEach(function(q){c.events[q][0]=L.ev[q][0];c.events[q][1]=L.ev[q][1]});c.suras.forEach(function(x){x.why='';x.when=tr(c,x.when)});return c}
 function state(ed,now,tz,s,c){var off=T(num(s.hijri,0)),p=prayers(ed,+s.lat,+s.lon,tz/60,s),up=[],seen={},i;
  for(i=1;i<=370&&up.length<14;i++)events(ed+i,off).forEach(function(k){if(k=='friday')return;if(/^(ramadan|ten|last10|tashriq|white)$/.test(k)&&events(ed+i-1,off).indexOf(k)>=0)return;if(seen[k])return;seen[k]=1;var q=hijri(ed+i,off);up.push({k:k,'in':i,date:iso(ed+i),hm:q[1],hd:q[2]})});
- return {date:iso(ed),dow:dow(ed),now:now,h:hijri(ed,off),settings:s,p:p,p2:prayers(ed+1,+s.lat,+s.lon,tz/60,s)[0],tom:events(ed+1,off).filter(fast),ev:events(ed,off),rem:schedule(ed,tz,s,c),sun:ed%c.sunnah.length,up:up}}
-return {epochDay:epochDay,iso:iso,prayers:prayers,schedule:schedule,localize:localize,state:state,defaults:defaults,tr:tr}})();
+ return {zone:s.method=='acju'&&zone(+s.lat,+s.lon)>=0?tr(c,LK.n[zone(+s.lat,+s.lon)]):'',date:iso(ed),dow:dow(ed),now:now,h:hijri(ed,off),settings:s,p:p,p2:prayers(ed+1,+s.lat,+s.lon,tz/60,s)[0],tom:events(ed+1,off).filter(fast),ev:events(ed,off),rem:schedule(ed,tz,s,c),sun:ed%c.sunnah.length,up:up}}
+return {acju:acju,zone:zone,epochDay:epochDay,iso:iso,prayers:prayers,schedule:schedule,localize:localize,state:state,defaults:defaults,tr:tr}})();
 if(typeof module!='undefined')module.exports=Core;

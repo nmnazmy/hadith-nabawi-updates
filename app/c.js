@@ -33,8 +33,8 @@ document.addEventListener('visibilitychange',function(){if(!document.hidden)hvGo
 /* the number counts up to its new value */
 var CU={};function cup(id,n){var x=document.getElementById(id),a=CU[id]==null?n:CU[id],t0;CU[id]=n;if(!x)return;if(a==n||hvQuiet()){x.textContent=num(n);return}function f(t){if(!document.body.contains(x)||CU[id]!=n)return;t0=t0||t;var k=Math.min(1,(t-t0)/700);k=1-Math.pow(1-k,3);x.textContent=num(a+(n-a)*k);if(k<1)requestAnimationFrame(f)}x.textContent=num(a);requestAnimationFrame(f)}
 /* which picture lies under a page and how: t = tall, seen in full first; s = soft, behind a list; r = dark, for reading */
-function scene(top){if(S.watch||!S.settings.setup||isHome())return null;var p,v=top&&top.v;if(top=='reader'){p=R?PRK.indexOf(R.k):-1;return p<0?['haram','r']:[p%2?'nabawi':'haram',R.i>0?'r':'t']}
- if(top=='sura')return ['nabawi','r'];if(v=='pic')return null;if(v)return v=='has'?['sidra','t']:v=='suras'||v=='recs'||v=='voice'?['nabawi','s']:v=='month'?['night','s']:v=='duas'||v=='news'?['haram','s']:v=='set'?['hall','r']:['hall','s'];
+function scene(top){if(!S.watch&&!S.settings.setup)return ['night','r'];if(S.watch||isHome())return null;var p,v=top&&top.v;if(top=='reader'){p=R?PRK.indexOf(R.k):-1;return p<0?['haram','r']:[p%2?'nabawi':'haram',R.i>0?'r':'t']}
+ if(top=='sura')return ['nabawi','r'];if(v=='pic'||v=='jz')return null;if(v)return v=='has'?['sidra','t']:v=='suras'||v=='juz'||v=='recs'||v=='voice'||v=='listen'||v=='lq'||v=='asma'?['nabawi','s']:v=='month'?['night','s']:v=='duas'||v=='news'?['haram','s']:v=='set'||v=='fb'||v=='rep'?['hall','r']:['hall','s'];
  if(top&&top.mon!=null)return ['night','s'];return top&&top.cat?['haram','s']:null}
 var SCN=null;
 function scnDim(){var y=window.pageYOffset;return SCN[1]=='r'?.84:SCN[1]=='s'?Math.min(.84,.46+Math.max(0,y)/600):Math.min(.84,Math.max(0,(y-30)/300))}
