@@ -1,19 +1,110 @@
-<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Hadith Nabawi: get the app</title><meta name="description" content="Authentic duas, prayer times, surahs and Hijri months in English, Tamil and Sinhala."><meta name="theme-color" content="#0B1712"><meta property="og:title" content="Hadith Nabawi"><meta property="og:description" content="Authentic duas, prayer times, surahs and Hijri months in English, Tamil and Sinhala."><link rel="icon" href="app/icon-192.png"><style>
-@font-face{font-family:Am;src:url(app/Amiri-Bold.ttf);font-weight:700}@font-face{font-family:Nt;src:url(app/NotoSansTamil-Regular.ttf);unicode-range:U+0B80-0BFF}@font-face{font-family:Nt;src:url(app/NotoSansSinhala-Regular.ttf);unicode-range:U+0D80-0DFF}
-*{box-sizing:border-box;margin:0}body{background:#0B1712;color:#F1EDDD;font:1.0625rem/1.55 Nt,-apple-system,system-ui,Roboto,"Segoe UI",sans-serif;min-height:100vh}
-.pic{height:min(62vh,560px);background:linear-gradient(rgba(11,23,18,.15) 45%,#0B1712),url(app/haram.jpg) 50% 38%/cover}
-main{max-width:34rem;margin:-9rem auto 0;padding:0 1.25rem 4rem;position:relative}h1{font:700 2.6rem/1.15 Am,Nt,serif;text-wrap:balance}main>p{margin:.5rem 0 1.4rem;color:#D3D8C9}
-.seg{display:flex;gap:.5rem;margin-bottom:1.2rem}.seg button{font:inherit;font-size:.95rem;color:inherit;background:rgba(48,80,63,.55);border:0;border-radius:.7rem;padding:.55rem 1rem;min-height:44px;cursor:pointer}.seg .c{background:#F2CD70;color:#1B1605;font-weight:600}
-.go{display:block;text-align:center;text-decoration:none;font-weight:700;color:#1B1605;background:linear-gradient(#F8DC95,#DBA93C);border-radius:.9rem;padding:1rem;transition:transform .15s}.go:active,.seg button:active{transform:scale(.97)}.go.o{background:#1C3328;color:#F1EDDD;font-weight:600}
-section{background:linear-gradient(165deg,#20382C,#12241B);border-radius:1.1rem;padding:1.15rem;margin-top:1rem}h2{font:700 1.35rem/1.3 Am,Nt,serif;color:#F2CD70}ol{padding-left:1.3rem;margin:.6rem 0 1rem}li{margin:.3rem 0}.s{font-size:.92rem;color:#B9C4B4;margin-top:.7rem}
-a:focus-visible,button:focus-visible{outline:3px solid #F2CD70;outline-offset:3px}</style></head><body><div class="pic"></div><main><h1>Hadith Nabawi</h1><p data-t="d"></p><div class="seg" role="group" aria-label="Language"><button data-l="en">English</button><button data-l="ta" lang="ta">தமிழ்</button><button data-l="si" lang="si">සිංහල</button></div><div id="b"></div></main><script>
-var X={en:{d:'Authentic duas, prayer times, surahs and Hijri months, each with its source.',ah:'Android',a:['Download the file and open it.','Allow installing from this source if your phone asks.','Tap Install. Later versions come through the app.'],ab:'Download for Android',as:'Android 6 or later. Reminders work even when the app is closed.',ih:'iPhone and iPad',i:['Open this page in Safari and tap the button below.','Tap Share, then “Add to Home Screen”.','Always open it from your home screen.'],ib:'Open for iPhone and iPad',is:'Reminders come while the app is open. You can add the prayer times to your calendar for alerts.',ch:'Windows, Mac and Linux',c:['Open the app in your browser.','To keep it, use Install in Chrome or Edge, or Add to Dock in Safari.'],cb:'Open on a computer',cs:'After the first visit it also opens without internet. Recitation needs internet.'},
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Hadith Nabawi</title>
+<meta name="claude:search" content="Website of the Hadith Nabawi app: authentic duas with their proof, prayer times, Quran in the Madinah mushaf, Islamic months and dhikr, in English, Tamil and Sinhala. Visitors look at the app, try one dua with its source, and get it for Android, iPhone or computer. Pale green arches at dawn with a deep green and gold.">
+<meta name="description" content="Authentic duas with their proof, prayer times, Quran, Islamic months and dhikr, in English, Tamil and Sinhala.">
+<meta name="theme-color" content="#DCEBE1"><link rel="icon" href="icon.png">
+<style>
+@font-face{font-family:Em;src:url(ElMessiri.woff2);font-weight:400 700;font-display:swap}
+@font-face{font-family:Nt;src:url(NotoSansTamil-Regular.ttf);unicode-range:U+0B80-0BFF;font-display:swap}
+@font-face{font-family:Nt;src:url(NotoSansSinhala-Regular.ttf);unicode-range:U+0D80-0DFF;font-display:swap}
+@font-face{font-family:Sch;src:url(Scheherazade.woff2);font-display:swap}
+:root{--mint:#DCEBE1;--deep:#0D3325;--mid:#1C5A43;--gold:#E8B84A;--pale:#F3F8F3}
+*{box-sizing:border-box;min-width:0;margin:0}html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{background:var(--mint);color:var(--deep);color-scheme:light;font:1.0625rem/1.6 Nt,-apple-system,system-ui,Roboto,"Segoe UI",sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Em,Nt,serif;font-weight:700;line-height:1.15;text-wrap:balance}h2{font-size:clamp(1.9rem,4.6vw,3rem)}h3{font-size:1.3rem}
+:lang(ta) h2,:lang(si) h2{font-size:clamp(1.5rem,3.7vw,2.3rem);line-height:1.35}
+.in{max-width:1180px;margin:auto}.b{padding:clamp(48px,8vw,104px) max(5vw,18px)}
+a,button{font:inherit;color:inherit}a:focus-visible,button:focus-visible{outline:3px solid var(--mid);outline-offset:3px}
+.go{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:.7rem 1.7rem;border-radius:99px;border:0;background:linear-gradient(#F6D581,#DDA73A);color:#2A1D02;font-weight:700;text-decoration:none;cursor:pointer;transition:transform .15s}.go:active,.lg button:active{transform:scale(.97)}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style></head><body>
+
+<style>
+header{position:sticky;top:0;z-index:5;background:rgba(220,235,225,.94);padding:8px max(5vw,18px)}
+header .in{display:flex;align-items:center;gap:10px}header img{width:40px;height:40px;border-radius:11px}header b{font:700 1.15rem Em,serif;flex:1;white-space:nowrap}
+nav{display:none;gap:22px;margin-right:12px}nav a{text-decoration:none}nav a:hover{text-decoration:underline}@media(min-width:900px){nav{display:flex}}
+.lg{display:flex;background:#C5DCCD;border-radius:99px;padding:3px}.lg button{border:0;background:none;border-radius:99px;min-height:44px;padding:0 .7rem;font-size:.875rem;cursor:pointer}.lg [aria-pressed=true]{background:var(--deep);color:#fff}
+</style>
+<header><div class="in"><img src="icon.png" alt=""><b lang="en">Hadith Nabawi</b><nav><a href="#dua" data-t="n1">Duas and proof</a><a href="#look" data-t="n2">Inside the app</a><a href="#get" data-t="n3">Get the app</a></nav>
+<div class="lg" role="group" aria-label="Language"><button data-l="en" lang="en" aria-label="English">EN</button><button data-l="ta" lang="ta">தமிழ்</button><button data-l="si" lang="si">සිං</button></div></div></header>
+
+<style>
+#top{position:relative;min-height:min(86vh,820px);display:grid;grid-template-rows:auto 1fr;padding:clamp(34px,6vw,72px) max(5vw,18px) 0;background:linear-gradient(var(--mint) 0,rgba(220,235,225,.35) 34%,transparent 52%),url(fajr.jpg) 50% 62%/cover;text-align:center;overflow:hidden}
+#top h1{font-size:clamp(2.9rem,9vw,5.6rem);line-height:1.02}#top p{font-size:clamp(1.05rem,2.2vw,1.35rem);max-width:32rem;margin:.7rem auto 1.4rem}
+</style>
+<section id="top"><div><h1 lang="en">Hadith Nabawi</h1><p data-t="lead">Follow the Prophet ﷺ through your day, with duas and sunnah that show their proof.</p><a class="go" href="#get" data-t="n3">Get the app</a></div></section>
+
+<style>
+#dua{background:var(--deep);color:#EAF3EC}#dua .in{display:grid;gap:clamp(28px,5vw,72px);align-items:center}@media(min-width:860px){#dua .in{grid-template-columns:minmax(0,5fr) minmax(0,6fr)}}
+#dua .tx p{margin-top:1rem;color:#C7DBCD;max-width:34rem}
+.card{background:linear-gradient(165deg,#1F5B45,#12402F);border-radius:26px;padding:clamp(22px,4vw,40px);text-align:center}
+.ar{font:400 clamp(1.7rem,4.4vw,2.5rem)/1.95 Sch,serif;direction:rtl;margin:.8rem 0}.tr{font-style:italic;color:#CFE2D5}:lang(ta) .tr,:lang(si) .tr{font-style:normal}.mn{margin-top:.7rem}
+.pf{margin-top:1.3rem;border:1px solid #F0CB73;background:none;border-radius:99px;min-height:46px;padding:.4rem 1.2rem;cursor:pointer;color:#F6D581}
+.pt{margin-top:1rem;text-align:left;background:#0D3325;border-radius:16px;padding:1rem 1.15rem;font-size:1rem}.pt[hidden]{display:none}
+</style>
+<section id="dua" class="b"><div class="in"><div class="tx"><h2 data-t="d1">Every dua shows where it comes from</h2><p data-t="d2">Nothing is added without a source from the Quran or the hadith collections. Tap the source to read it.</p><p data-t="d3">More than 300 duas with Arabic, pronunciation and source, from waking up to going to sleep.</p></div>
+<div class="card"><h3 data-t="dt">Good in both worlds</h3><p class="ar" lang="ar">رَبَّنَا آتِنَا فِي الدُّنْيَا حَسَنَةً وَفِي الْآخِرَةِ حَسَنَةً وَقِنَا عَذَابَ النَّارِ</p><p class="tr" data-t="dr">Rabbana atina fid-dunya hasanah, wa fil-akhirati hasanah, wa qina 'adhaban-nar</p><p class="mn" id="mn">Our Lord, give us good in this world and good in the next, and protect us from the Fire.</p>
+<button class="pf" id="pf" aria-expanded="false" aria-controls="pt" data-t="ds">Quran 2:201</button><div class="pt" id="pt" data-t="dp" hidden></div></div></div></section>
+
+<style>
+#look{background:var(--mint);padding-inline:0}#look .in{padding:0 max(5vw,18px);max-width:none}@media(min-width:1290px){#look .in{padding-inline:calc((100vw - 1180px)/2)}}
+.rail{display:flex;gap:clamp(18px,3vw,34px);overflow-x:auto;scroll-snap-type:x mandatory;padding:34px max(5vw,18px) 14px;scroll-padding:0 max(5vw,18px)}@media(min-width:1290px){.rail{padding-inline:calc((100vw - 1180px)/2)}}
+.rail figure{flex:0 0 min(66vw,262px);scroll-snap-align:start}.rail img{width:100%;height:auto;display:block;aspect-ratio:9/19;border-radius:30px;border:7px solid #0B2A1F;background:#0B2A1F}
+.rail h3{margin-top:1rem}.rail p{font-size:1rem;margin-top:.25rem;color:#244F3D}
+.mv{display:flex;gap:10px;margin-top:18px}.mv button{width:50px;height:50px;border-radius:50%;border:0;background:var(--deep);color:#fff;cursor:pointer}
+</style>
+<section id="look" class="b"><div class="in"><h2 data-t="l1">Made for every part of your day</h2><div class="mv"><button id="pv" aria-label="Previous"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m15 5-7 7 7 7"/></svg></button><button id="nx" aria-label="Next"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m9 5 7 7-7 7"/></svg></button></div></div><div class="rail" id="rail" tabindex="0" aria-label="Pictures of the app"></div></section>
+
+<style>
+#get{background:linear-gradient(rgba(9,38,27,.55),rgba(9,38,27,.86)),url(nabawi_d.jpg) 50% 30%/cover;color:#fff}
+.dv{display:flex;flex-wrap:wrap;gap:8px;margin:1.5rem 0}.dv button{min-height:48px;padding:.4rem 1.2rem;border-radius:99px;border:0;background:rgba(12,51,37,.92);cursor:pointer}.dv [aria-pressed=true]{background:#fff;color:var(--deep);font-weight:700}
+.st{background:rgba(12,51,37,.94);border-radius:26px;padding:clamp(22px,4vw,40px);max-width:680px}.st ol{padding-left:1.4rem;margin:0 0 1.4rem}.st li{margin:.5rem 0}.st p{margin-top:1rem;color:#CFE2D5;font-size:1rem}
+</style>
+<section id="get" class="b"><div class="in"><h2 data-t="n3">Get the app</h2><div class="dv" role="group" id="dv"></div><div class="st" id="st"></div></div></section>
+
+<style>
+#care{background:var(--pale)}#care .in{display:grid;gap:36px clamp(28px,5vw,72px)}@media(min-width:860px){#care .in{grid-template-columns:minmax(0,4fr) minmax(0,7fr)}}
+details{border-bottom:1px solid #BFD6C8}summary{cursor:pointer;padding:1rem 0;font-weight:600;min-height:48px}details p{padding-bottom:1.1rem;max-width:42rem;color:#244F3D}
+footer{background:var(--deep);color:#CFE2D5;padding:36px max(5vw,18px)}footer .in{display:flex;flex-wrap:wrap;gap:10px 32px;align-items:center}footer b{font:700 1.2rem Em,serif;color:#fff;flex:1 1 200px}
+</style>
+<section id="care" class="b"><div class="in"><h2 data-t="q0">Questions</h2><div id="qa"></div></div></section>
+<footer><div class="in"><b lang="en">Hadith Nabawi</b><a href="mailto:info.hadithnabawi@gmail.com">info.hadithnabawi@gmail.com</a></div></footer>
+
+<script>{
+const HERE=/github\.io$/.test(location.hostname),BASE=HERE?'':'https://nmnazmy.github.io/hadith-nabawi-updates/';
+const S=['today','duas','dua','quran','mushaf','month','dhikr','hasanat'];
+const X={en:{n1:'Duas and proof',n2:'Inside the app',n3:'Get the app',lead:'Follow the Prophet ﷺ through your day, with duas and sunnah that show their proof.',
+d1:'Every dua shows where it comes from',d2:'Nothing is added without a source from the Quran or the hadith collections. Tap the source to read it.',d3:'More than 300 duas with Arabic, pronunciation and source, from waking up to going to sleep.',dt:"Good in both worlds",dr:"Rabbana atina fid-dunya hasanah, wa fil-akhirati hasanah, wa qina 'adhaban-nar",ds:"Quran 2:201",dp:"And there are others who say, “Our Lord, give us good in this world and good in the Hereafter, and protect us from the punishment of the Fire.”",l1:'Made for every part of your day',q0:'Questions',
+s:[['Today','Prayer times by the ACJU timetable for Sri Lanka, and a plan from waking to sleep.'],['Duas','For home, food, travel, prayer, worry and more, with search and favourites.'],['One dua at a time','Arabic, pronunciation, meaning and source on one page.'],['Al-Quran','Read by juz with your own target, or listen to a reciter.'],['Madinah mushaf text','Tajweed colours, and a mark where you stop.'],['Months','Each Islamic month with its virtues and sunnah.'],['Dhikr','One pull of the beads is one count.'],['Hasanat','See what you read and did today.']],
+o:['Android','iPhone and iPad','Computer'],
+q:[['Can I use it without an account?','Yes. An account only keeps a safe copy of your data if you change or lose your phone.'],['What do you keep in my account?','Your username, email and a copy of your app data, such as counts and settings. Your location is not sent. It is used only to give it back to you.'],['How do I delete my account?','In the app, open Settings, then your account, and choose Delete Account and Data. You can also ask by email.'],['Does it work without internet?','Yes, after the first opening. Listening to recitation needs internet.'],['I found a mistake. What should I do?','Please tell us from the feedback page in the app or by email. We check it against the source.']]},
+ta:{n1:'துஆக்களும் ஆதாரமும்',n2:'செயலியின் உள்ளே',n3:'செயலியைப் பெறுங்கள்',lead:'ஆதாரத்துடன் கூடிய துஆக்கள், சுன்னாக்களுடன் உங்கள் நாள் முழுவதும் நபி ﷺ அவர்களைப் பின்பற்றுங்கள்.',
+d1:'ஒவ்வொரு துஆவும் அதன் ஆதாரத்தைக் காட்டுகிறது',d2:'குர்ஆன் அல்லது ஹதீஸ் நூல்களின் ஆதாரம் இல்லாமல் எதுவும் சேர்க்கப்படுவதில்லை. ஆதாரத்தைத் தட்டி அதைப் படிக்கலாம்.',d3:'விழிப்பது முதல் உறங்குவது வரை, அரபி, உச்சரிப்பு, ஆதாரத்துடன் 300-க்கும் மேற்பட்ட துஆக்கள்.',dt:"ஈருலக நன்மை",dr:"ரப்பனா ஆதினா ஃபித்-துன்யா ஹஸனஹ், வஃபில்-ஆகிரதி ஹஸனஹ், வகினா அதாபன்-நார்",ds:"அல்குர்ஆன் 2:201",dp:"\"எங்கள் இறைவா! எங்களுக்கு இம்மையிலும் அழகியதைத் தா! மறுமையிலும் அழகியதைத் தா! (நரக) நெருப்பின் வேதனையிலிருந்தும் எங்களைக் காத்துக்கொள்\" எனக் கூறுபவரும் அவர்களில் உண்டு.",l1:'உங்கள் நாளின் ஒவ்வொரு நேரத்திற்கும்',q0:'கேள்விகள்',
+s:[['இன்று','இலங்கைக்கான ACJU அட்டவணைப்படி தொழுகை நேரங்கள், விழிப்பது முதல் உறங்குவது வரையான திட்டம்.'],['துஆக்கள்','வீடு, உணவு, பயணம், தொழுகை, கவலை போன்றவற்றுக்கு. தேடலும் பிடித்தவையும் உண்டு.'],['ஒரு நேரத்தில் ஒரு துஆ','அரபி, உச்சரிப்பு, ஆதாரம் ஒரே பக்கத்தில்.'],['அல்-குர்ஆன்','உங்கள் இலக்குடன் ஜுஸ்உ வாரியாக ஓதுங்கள், அல்லது ஓதுவதைக் கேளுங்கள்.'],['மதீனா முஸ்ஹஃப் எழுத்து','தஜ்வீத் நிறங்கள், நிறுத்திய இடத்தின் அடையாளம்.'],['மாதங்கள்','ஒவ்வொரு இஸ்லாமிய மாதமும் அதன் சிறப்புகளும் சுன்னாக்களும்.'],['திக்ர்','மணியை ஒருமுறை இழுத்தால் ஒரு எண்ணிக்கை.'],['ஹஸனாத் (நன்மைகள்)','இன்று நீங்கள் ஓதியதையும் செய்ததையும் காணுங்கள்.']],
+o:['Android','iPhone, iPad','கணினி'],
+q:[['கணக்கு இல்லாமல் பயன்படுத்த முடியுமா?','முடியும். தொலைபேசியை மாற்றினாலோ தொலைத்தாலோ உங்கள் தரவின் பாதுகாப்பான நகலை வைத்திருக்கவே கணக்கு.'],['என் கணக்கில் எதை வைத்திருக்கிறீர்கள்?','உங்கள் பயனர்பெயர், மின்னஞ்சல், எண்ணிக்கைகள் மற்றும் அமைப்புகள் போன்ற செயலித் தரவின் நகல். உங்கள் இருப்பிடம் அனுப்பப்படுவதில்லை. உங்களுக்குத் திருப்பித் தருவதற்கு மட்டுமே இது பயன்படும்.'],['என் கணக்கை எப்படி நீக்குவது?','செயலியில் அமைப்புகள், பின் உங்கள் கணக்கைத் திறந்து, கணக்கையும் தரவையும் நீக்கலாம். மின்னஞ்சல் மூலமும் கேட்கலாம்.'],['இணையம் இல்லாமல் இயங்குமா?','முதல் முறை திறந்த பிறகு இயங்கும். ஓதலைக் கேட்க இணையம் தேவை.'],['ஒரு தவறைக் கண்டால் என்ன செய்வது?','செயலியின் கருத்துப் பக்கம் அல்லது மின்னஞ்சல் வழியாகச் சொல்லுங்கள். ஆதாரத்துடன் சரிபார்ப்போம்.']]},
+si:{n1:'දුආ සහ සාක්ෂි',n2:'යෙදුම ඇතුළත',n3:'යෙදුම ලබාගන්න',lead:'මූලාශ්‍ර සහිත දුආ සහ සුන්නා සමඟ ඔබේ දවස පුරා නබි ﷺ තුමා අනුගමනය කරන්න.',
+d1:'සෑම දුආවක්ම එහි මූලාශ්‍රය පෙන්වයි',d2:'කුර්ආනයේ හෝ හදීස් ග්‍රන්ථවල මූලාශ්‍රයක් නැතිව කිසිවක් එක් නොකරයි. මූලාශ්‍රය තට්ටු කර එය කියවන්න.',d3:'අවදි වීමේ සිට නින්ද දක්වා, අරාබි, උච්චාරණය සහ මූලාශ්‍රය සහිත දුආ 300කට වැඩි ගණනක්.',dt:"දෙලොව යහපත",dr:"රබ්බනා ආතිනා ෆිද්-දුන්යා හසනහ්, වෆිල්-ආඛිරති හසනහ්, වකිනා අදාබන්-නාර්",ds:"අල්කුර්ආන් 2:201",dp:"\"අපගේ පරමාධිපතියාණනි! මෙලොවෙහි යහපත ද, මතු ලොවෙහි යහපත ද අපහට පිරිනමනු මැනව! තවද නිරයේ දඬුවමින් අපව ආරක්ෂා කරනු මැනව!\" යැයි පවසන ඇතැමුන් ද ඔවුන් අතුරින් වෙති.",l1:'ඔබේ දවසේ සෑම වේලාවකටම',q0:'ප්‍රශ්න',
+s:[['අද','ශ්‍රී ලංකාව සඳහා ACJU කාලසටහනට අනුව සලාත් වේලාවන්, අවදි වීමේ සිට නින්ද දක්වා සැලැස්මක්.'],['දුආ','නිවස, ආහාර, ගමන්, සලාතය, කනස්සල්ල සහ තවත් දේ සඳහා. සෙවීම සහ ප්‍රියතම ද ඇත.'],['වරකට එක් දුආවක්','අරාබි, උච්චාරණය සහ මූලාශ්‍රය එකම පිටුවක.'],['අල්-කුර්ආන්','ඔබේම ඉලක්කයක් සමඟ ජුස්උ අනුව කියවන්න, නැතහොත් පාරායනයට සවන් දෙන්න.'],['මදීනා මුස්හෆ් අකුරු','තජ්වීද් වර්ණ සහ නැවතූ තැන සලකුණ.'],['මාස','සෑම ඉස්ලාමීය මාසයක්ම එහි ගුණ සහ සුන්නා සමඟ.'],['දික්ර්','පබළු වරක් ඇදීම එක් ගණනකි.'],['හසනාත් (කුසල්)','අද ඔබ කියවූ සහ කළ දේ බලන්න.']],
+o:['Android','iPhone සහ iPad','පරිගණකය'],
+q:[['ගිණුමක් නැතිව භාවිත කළ හැකිද?','ඔව්. ගිණුම ඔබ දුරකථනය මාරු කළහොත් හෝ නැති වුවහොත් ඔබේ දත්තවල ආරක්ෂිත පිටපතක් තබා ගැනීමට පමණි.'],['මගේ ගිණුමේ තබා ගන්නේ මොනවාද?','ඔබේ පරිශීලක නාමය, විද්‍යුත් තැපෑල, සහ ගණන් හා සැකසුම් වැනි යෙදුම් දත්තවල පිටපතක්. ඔබේ ස්ථානය යවන්නේ නැත. එය භාවිත වන්නේ ඔබට ආපසු දීමට පමණි.'],['මගේ ගිණුම මකන්නේ කෙසේද?','යෙදුමේ සැකසුම්, ඉන්පසු ඔබේ ගිණුම විවෘත කර, ගිණුම සහ දත්ත මකන්න. විද්‍යුත් තැපෑලෙන් ද ඉල්ලිය හැක.'],['අන්තර්ජාලය නැතිව ක්‍රියා කරයිද?','පළමු වරට විවෘත කළ පසු ක්‍රියා කරයි. පාරායනයට සවන් දීමට අන්තර්ජාලය අවශ්‍යයි.'],['වැරැද්දක් දුටුවොත් කුමක් කළ යුතුද?','යෙදුමේ අදහස් පිටුවෙන් හෝ විද්‍යුත් තැපෑලෙන් අපට කියන්න. අපි එය මූලාශ්‍රය සමඟ පරීක්ෂා කරමු.']]}};
+/* install steps, the same words as the present page */
+const G={en:{d:'Authentic duas, prayer times, surahs and Hijri months, each with its source.',ah:'Android',a:['Download the file and open it.','Allow installing from this source if your phone asks.','Tap Install. Later versions come through the app.'],ab:'Download for Android',as:'Android 6 or later. Reminders work even when the app is closed.',ih:'iPhone and iPad',i:['Open this page in Safari and tap the button below.','Tap Share, then “Add to Home Screen”.','Always open it from your home screen.'],ib:'Open for iPhone and iPad',is:'Reminders come while the app is open. You can add the prayer times to your calendar for alerts.',ch:'Windows, Mac and Linux',c:['Open the app in your browser.','To keep it, use Install in Chrome or Edge, or Add to Dock in Safari.'],cb:'Open on a computer',cs:'After the first visit it also opens without internet. Recitation needs internet.'},
 ta:{d:'ஆதாரத்துடன் கூடிய துஆக்கள், தொழுகை நேரங்கள், சூராக்கள், ஹிஜ்ரி மாதங்கள்.',ah:'Android',a:['கோப்பைப் பதிவிறக்கித் திறக்கவும்.','தொலைபேசி கேட்டால், இந்த மூலத்திலிருந்து நிறுவ அனுமதிக்கவும்.','Install என்பதைத் தட்டவும். அடுத்த பதிப்புகள் செயலி வழியாகவே வரும்.'],ab:'Android-க்குப் பதிவிறக்கு',as:'Android 6 அல்லது அதற்கு மேல். செயலி மூடியிருந்தாலும் நினைவூட்டல்கள் வரும்.',ih:'iPhone, iPad',i:['இந்தப் பக்கத்தை Safari-இல் திறந்து, கீழுள்ள பொத்தானைத் தட்டவும்.','பகிர் பொத்தானைத் தட்டி, “Add to Home Screen” என்பதைத் தேர்ந்தெடுக்கவும்.','எப்போதும் முகப்புத் திரையிலிருந்து திறக்கவும்.'],ib:'iPhone, iPad-இல் திற',is:'செயலி திறந்திருக்கும்போது நினைவூட்டல்கள் வரும். தொழுகை நேரங்களை உங்கள் நாட்காட்டியில் சேர்க்கலாம்.',ch:'Windows, Mac, Linux',c:['உங்கள் உலாவியில் செயலியைத் திறக்கவும்.','வைத்துக்கொள்ள, Chrome அல்லது Edge-இல் Install, Safari-இல் Add to Dock பயன்படுத்தவும்.'],cb:'கணினியில் திற',cs:'முதல் முறைக்குப் பிறகு இணையம் இல்லாமலும் திறக்கும். ஓதலுக்கு இணையம் தேவை.'},
 si:{d:'මූලාශ්‍ර සහිත දුආ, සලාත් වේලාවන්, සූරා සහ හිජ්රි මාස.',ah:'Android',a:['ගොනුව බාගත කර විවෘත කරන්න.','දුරකථනය ඇසුවොත්, මෙම මූලාශ්‍රයෙන් ස්ථාපනයට අවසර දෙන්න.','Install තට්ටු කරන්න. ඊළඟ අනුවාද යෙදුම හරහාම ලැබේ.'],ab:'Android සඳහා බාගන්න',as:'Android 6 හෝ ඉහළ. යෙදුම වසා තිබුණත් මතක් කිරීම් ලැබේ.',ih:'iPhone සහ iPad',i:['මෙම පිටුව Safari හි විවෘත කර පහත බොත්තම තට්ටු කරන්න.','බෙදාගැනීමේ බොත්තම තට්ටු කර “Add to Home Screen” තෝරන්න.','සැමවිට මුල් තිරයෙන් විවෘත කරන්න.'],ib:'iPhone සහ iPad හි විවෘත කරන්න',is:'යෙදුම විවෘතව ඇති විට මතක් කිරීම් ලැබේ. සලාත් වේලාවන් ඔබේ දින දර්ශනයට එක් කළ හැක.',ch:'Windows, Mac සහ Linux',c:['ඔබේ බ්‍රවුසරයේ යෙදුම විවෘත කරන්න.','තබා ගැනීමට, Chrome හෝ Edge හි Install, Safari හි Add to Dock භාවිතා කරන්න.'],cb:'පරිගණකයේ විවෘත කරන්න',cs:'පළමු වරෙන් පසු අන්තර්ජාලය නැතිවත් විවෘත වේ. පාරායනයට අන්තර්ජාලය අවශ්‍යයි.'}};
-var u=navigator.userAgent,me=/Android/.test(u)?'a':/iP(hone|ad|od)/.test(u)||navigator.platform=='MacIntel'&&navigator.maxTouchPoints>1?'i':'c',apk='app-19.apk',l=(navigator.language||'en').slice(0,2);if(!X[l])l='en';
-function draw(){var t=X[l],o=[me].concat(['a','i','c'].filter(function(k){return k!=me}));document.documentElement.lang=l;document.querySelector('[data-t=d]').textContent=t.d;document.querySelectorAll('[data-l]').forEach(function(b){var c=b.getAttribute('data-l')==l;b.className=c?'c':'';b.setAttribute('aria-pressed',c)});
-document.getElementById('b').innerHTML=o.map(function(k){return '<section><h2>'+t[k+'h']+'</h2><ol>'+t[k].map(function(x){return '<li>'+x+'</li>'}).join('')+'</ol><a class="go'+(k==me?'':' o')+'" href="'+(k=='a'?apk:'app/')+'">'+t[k+'b']+'</a><p class="s">'+t[k+'s']+'</p></section>'}).join('')}
-document.querySelector('.seg').onclick=function(e){var k=e.target.getAttribute('data-l');if(k){l=k;draw()}};draw();
-/* the newest Android file, from the same list the app reads */
-fetch('update.json',{cache:'no-store'}).then(function(r){return r.json()}).then(function(j){var d=JSON.parse(j.d);if(/^app-\d+\.apk$/.test(d.apkFile)){apk=d.apkFile;draw()}})['catch'](function(){});
-</script></body></html>
+const $=q=>document.querySelector(q),all=q=>document.querySelectorAll(q),u=navigator.userAgent;
+let l=(navigator.language||'en').slice(0,2),dev=/Android/.test(u)?0:/iP(hone|ad|od)/.test(u)||navigator.platform=='MacIntel'&&navigator.maxTouchPoints>1?1:2,apk='app-21.apk';
+try{l=localStorage.getItem('hn-l')||l}catch(e){}if(!X[l])l='en';
+const get=()=>{const g=G[l],k='aic'[dev];$('#dv').innerHTML=X[l].o.map((n,i)=>`<button data-d="${i}" aria-pressed="${i==dev}">${n}</button>`).join('');$('#st').innerHTML='<ol>'+g[k].map(x=>`<li>${x}</li>`).join('')+`</ol><a class="go" href="${BASE+(dev?'app/':apk)}">${g[k+'b']}</a><p>${g[k+'s']}</p>`};
+const draw=()=>{const t=X[l];document.documentElement.lang=l;all('[data-t]').forEach(e=>e.textContent=t[e.dataset.t]);all('.lg button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l==l));$('#mn').hidden=l!='en';
+$('#rail').innerHTML=t.s.map((s,i)=>`<figure><img src="s/${S[i]}-${l}.jpg" alt="${s[0]}" width="540" height="1140" ${i>2?'loading="lazy"':''}><figcaption><h3>${s[0]}</h3><p>${s[1]}</p></figcaption></figure>`).join('');
+$('#qa').innerHTML=t.q.map((q,i)=>`<details${i?'':' open'}><summary>${q[0]}</summary><p>${q[1]}</p></details>`).join('');get()};
+$('.lg').onclick=e=>{const k=e.target.dataset.l;if(k){l=k;try{localStorage.setItem('hn-l',k)}catch(x){}draw()}};
+$('#dv').onclick=e=>{if(e.target.dataset.d){dev=+e.target.dataset.d;get()}};
+$('#pf').onclick=()=>{const p=$('#pt');p.hidden=!p.hidden;$('#pf').setAttribute('aria-expanded',!p.hidden)};
+const mv=d=>$('#rail').scrollBy({left:d*$('#rail').clientWidth*.7,behavior:'smooth'});$('#pv').onclick=()=>mv(-1);$('#nx').onclick=()=>mv(1);
+$('#rail').onkeydown=e=>{if(e.key=='ArrowRight'){mv(1);e.preventDefault()}if(e.key=='ArrowLeft'){mv(-1);e.preventDefault()}};
+draw();
+if(HERE)fetch('update.json',{cache:'no-store'}).then(r=>r.json()).then(j=>{const d=JSON.parse(j.d);if(/^app-\d+\.apk$/.test(d.apkFile)){apk=d.apkFile;get()}}).catch(()=>{});
+}</script></body></html>

@@ -33,11 +33,12 @@ document.addEventListener('visibilitychange',function(){if(!document.hidden)hvGo
 /* the number counts up to its new value */
 var CU={};function cup(id,n){var x=document.getElementById(id),a=CU[id]==null?n:CU[id],t0;CU[id]=n;if(!x)return;if(a==n||hvQuiet()){x.textContent=num(n);return}function f(t){if(!document.body.contains(x)||CU[id]!=n)return;t0=t0||t;var k=Math.min(1,(t-t0)/700);k=1-Math.pow(1-k,3);x.textContent=num(a+(n-a)*k);if(k<1)requestAnimationFrame(f)}x.textContent=num(a);requestAnimationFrame(f)}
 /* which picture lies under a page and how: t = tall, seen in full first; s = soft, behind a list; r = dark, for reading */
-function scene(top){if(!S.watch&&!S.settings.setup)return ['night','r'];if(S.watch||isHome())return null;var p,v=top&&top.v;if(top=='reader'){p=R?PRK.indexOf(R.k):-1;return p<0?['haram','r']:[p%2?'nabawi':'haram',R.i>0?'r':'t']}
+function scene(top){if(!S.watch&&!S.settings.setup)return ['night','r'];if(top&&top.v=='acc')return ['hall','r'];if(S.watch||isHome())return null;var p,v=top&&top.v;if(top=='reader'){p=R?PRK.indexOf(R.k):-1;return p<0?['haram','r']:[p%2?'nabawi':'haram',R.i>0?'r':'t']}
  if(top=='sura')return ['nabawi','r'];if(v=='pic'||v=='jz')return null;if(v)return v=='has'?['sidra','t']:v=='suras'||v=='juz'||v=='recs'||v=='voice'||v=='listen'||v=='lq'||v=='asma'?['nabawi','s']:v=='month'?['night','s']:v=='duas'||v=='news'?['haram','s']:v=='set'||v=='fb'||v=='rep'?['hall','r']:['hall','s'];
  if(top&&top.mon!=null)return ['night','s'];return top&&top.cat?['haram','s']:null}
 var SCN=null;
-function scnDim(){var y=window.pageYOffset;return SCN[1]=='r'?.84:SCN[1]=='s'?Math.min(.84,.46+Math.max(0,y)/600):Math.min(.84,Math.max(0,(y-30)/300))}
-function scnSet(top){var n=scene(top),b=document.body,k;SCN=n;['sidra','haram','nabawi','hall','night'].forEach(function(x){b.classList.toggle('a'+x,!!n&&n[0]==x)});var hm=isHome();b.classList.toggle('hvn',!!n||hm);b.classList.toggle('mq',!!n||hm);b.classList.toggle('mqt',!!n&&n[1]=='t'&&!(top&&top.v));return n}
+function isDy(){return !!(S&&S.p&&S.now>=S.p[1]-6&&S.now<S.p[4]-4)}
+function scnDim(){var y=window.pageYOffset,m=isDy()?.74:.84;return SCN[1]=='r'?m:SCN[1]=='s'?Math.min(m,(isDy()?.42:.46)+Math.max(0,y)/600):Math.min(m,Math.max(0,(y-30)/300))}
+function scnSet(top){var n=scene(top),b=document.body,k;SCN=n;['sidra','haram','nabawi','hall','night'].forEach(function(x){b.classList.toggle('a'+x,!!n&&n[0]==x)});var hm=isHome();b.classList.toggle('dy',!S.watch&&isDy());b.classList.toggle('hvn',!!n||hm);b.classList.toggle('mq',!!n||hm);b.classList.toggle('mqt',!!n&&n[1]=='t'&&!(top&&top.v));return n}
 function mqDim(){if(!SCN)return;var d=scnDim();document.querySelector('#c i').style.opacity=d;rpDim(d)}
 window.addEventListener('scroll',mqDim,{passive:true});

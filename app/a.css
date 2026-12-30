@@ -313,3 +313,13 @@ body.wfl #wd.go canvas:not(.mnp){display:none}
 #wl.go{opacity:0;pointer-events:none}#wl.go .wlp{transform:scale(2.7)}#wl.go .wlb{opacity:1}#wl.go .wlt{opacity:0}
 #wl.q{transition:opacity .4s}#wl.q .wlp{transform:none}#wl.q .wlb{opacity:0;transition:none}
 @media (max-height:480px){.wlt{padding-top:6vh;padding-bottom:6vh}}
+
+/* by day the same places in daylight */
+.mq.dy #c{background-image:url(haram_d.jpg)}.mq.dy.anabawi #c{background-image:url(nabawi_d.jpg)}.mq.dy.asidra #c{background-image:url(sidra_d.jpg)}.mq.dy.ahall #c{background-image:url(hall_d.jpg)}.mq.dy.anight #c{background-image:url(night_d.jpg)}
+.mq.dy #c i,.mq.dy.dark #c i{background:linear-gradient(#2F6B52,#12372A)}
+.dy #wd.s0{background-image:url(hall_d.jpg)}.dy #wd.s1{background-image:url(haram_d.jpg)}.dy #wd.s2{background-image:url(nabawi_d.jpg)}.dy #wd.s5{background-image:url(sidra_d.jpg)}
+.mq.dy .card,.mq.dy .tl,.mq.dy .qb,.mq.dy .q{background:linear-gradient(165deg,rgba(70,122,97,.66),rgba(28,66,50,.80) 38%,rgba(13,40,29,.88))}
+.mq.dy .sec,.mq.dy .w>.mu,.mq.dy .w>p,.home.dy #v,.dy #ln{text-shadow:0 1px 3px rgba(3,18,12,.95),0 0 12px rgba(3,18,12,.75)}.mq.dy .w>.mu{color:#EAF4EE}
+/* account */
+.af label{display:block;font-size:.95rem;color:var(--mu);margin:1rem 0 .35rem}.af label:first-child{margin-top:0}.afi{display:flex;align-items:center;min-height:3.1rem;border-radius:.85rem;border:1px solid rgba(214,232,196,.3);background:rgba(6,20,14,.55)}.afi:focus-within{border-color:#F2CD70}.afi input{flex:1;min-width:0;background:none;border:0;outline:0;color:var(--ink);font:inherit;font-size:1.05rem;padding:.75rem .95rem;border-radius:.85rem}.afi input:-webkit-autofill{-webkit-text-fill-color:#FFFBF0;box-shadow:0 0 0 99px #14291f inset}.afi button{padding:.7rem .95rem;color:#F2CD70;font-weight:600;flex:none}
+.aok{color:#A9E3BF;font-size:.9rem;margin-top:.3rem;min-height:1.3rem}.aer{color:#FFC7A8;font-size:.95rem}p.aer{margin-top:.9rem}.arm{display:flex;align-items:center;margin-top:1.1rem;min-height:2.6rem;text-align:left}.arm i{width:1.55rem;height:1.55rem;border-radius:.45rem;border:1.5px solid #E9C566;margin-right:.7rem;font-style:normal;font-weight:800;text-align:center;line-height:1.4rem;flex:none}.arm[aria-checked=true] i{background:linear-gradient(#FBE09A,#E9BB4F);color:#16231B}.alk{display:block;margin:1rem auto 0;min-height:2.7rem;padding:0 1rem;color:#F2CD70;font-weight:600}.btn[disabled]{opacity:.65}
